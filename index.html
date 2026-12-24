@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>二十年華 Nhị Thập Niên Hoa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1325,5 +1321,4 @@ show('kochi');}
 <script>(function(){var lb=document.querySelector('.pst-lb');if(!lb)return;var im=lb.querySelector('img');document.querySelectorAll('.pst-open').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.hidden=false})});function c(){lb.hidden=true;im.removeAttribute('src')}lb.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)c()})})();</script>
 <script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;var th=a.querySelector('.vthumb');if(!th)return;var m=a.href.match(/[?&]v=([\w-]{11})/);if(!m)return;e.preventDefault();if(a.classList.contains('is-playing'))return;var t=a.href.match(/[?&]t=(\d+)/),f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1'+(t?'&start='+t[1]:'')+(/^https?:/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):'');f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=(a.querySelector('.vcap b')||a).textContent.trim();th.innerHTML='';th.classList.add('vplaying');th.appendChild(f);a.classList.add('is-playing');var cap=a.querySelector('.vcap');if(cap&&!cap.querySelector('.vyt')){var y=document.createElement('span');y.className='vyt';y.textContent='Không xem được? Bấm vào đây để mở trên YouTube';y.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();window.open(a.href,'_blank','noopener');},true);cap.appendChild(y);}},true);})();</script>
 <script>(function(){var b=document.querySelector('.src-btn'),m=document.getElementById('src-more');if(!b||!m)return;var t0=b.textContent;b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Thu gọn'):t0;});})();</script>
-</body>
-</html>
+</body></html>
