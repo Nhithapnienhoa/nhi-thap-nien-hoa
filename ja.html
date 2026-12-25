@@ -455,6 +455,18 @@ section[id]{scroll-margin-top:60px}
 .tl-pics.tl-stack{display:flex;flex-direction:column;gap:10px}
 .tl-slider{position:relative}.tl-slider .sl-a{position:absolute;top:38%;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center}.tl-slider .sl-p{left:8px}.tl-slider .sl-x{right:8px}
 .tl-pics.tl-slider{display:grid!important;gap:0!important}.tl-slider>.tl-pic{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s ease;cursor:pointer;position:relative}.tl-slider>.tl-pic.on{opacity:1;visibility:visible}.tl-slider>.tl-pic:focus-visible{outline:3px solid var(--shu);outline-offset:2px}.tl-slider .sl-n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;pointer-events:none}.tl-slider .sl-dots{grid-area:2/1;display:flex;justify-content:center;gap:8px;margin-top:10px}.tl-slider .sl-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line,#d8c8b8);cursor:pointer}.tl-slider .sl-dots button.on{background:var(--shu)}
+
+/* Unified photo frame (timeline) */
+.tl-all .tl-pics>.tl-pic,.vid-solo>.vidpic{display:flex;flex-direction:column;background:var(--sumi);border:1px solid #2A2420;box-shadow:0 10px 24px -14px rgba(0,0,0,.55)}
+.tl-all .tl-pics>figure.tl-pic>img{aspect-ratio:3/2;width:100%;height:auto;object-fit:contain;background:#141110}
+.tl-all .tl-pics>.tl-pic:hover img{transform:none}
+.tl-all .tl-pics>.vidpic .vthumb,.vid-solo .vthumb{aspect-ratio:3/2;background-size:cover}
+.tl-all .tl-pics>.tl-pic>figcaption,.tl-all .tl-pics>.vidpic .vcap,.vid-solo .vcap{flex:1;min-height:calc(2.8em + 14px);border-top:2px solid var(--kin)}
+.tl-all li > div > .tl-pics{align-items:stretch!important}
+.tl-all li > div > .tl-pics > .tl-pic,.tl-all li > div > .tl-pics > .tl-pic:only-child{flex:0 1 460px!important;max-width:460px!important}
+.tl-all li > div > .tl-pics.tl-slider{max-width:460px!important}
+.vid-solo{max-width:460px!important}
+@media (max-width:520px){.tl-all li > div > .tl-pics > .tl-pic,.tl-all li > div > .tl-pics > .tl-pic:only-child{flex:1 1 100%!important;max-width:100%!important}}
 </style>
 
 
