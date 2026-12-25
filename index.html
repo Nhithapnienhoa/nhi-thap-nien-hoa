@@ -53,8 +53,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 /* top nav */
 .nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:var(--washi);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--washi)}
-.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:10px;overflow-x:auto;scrollbar-width:none} .nav .wrap>ul{flex:1 0 auto} .nav .wrap::after{content:"";flex:0 0 1px}
-.nav .wrap::-webkit-scrollbar{display:none}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:10px;max-width:1320px} .nav .wrap>ul{flex:1 1 auto;justify-content:space-between}
+.nav-btn{display:none;align-items:center;gap:9px;min-height:40px;padding:6px 14px;font:inherit;font-size:.88rem;font-weight:600;color:var(--sumi);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.nav-btn i{position:relative;width:16px;height:12px} .nav-btn i::before,.nav-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .2s,top .2s} .nav-btn i::before{top:2px} .nav-btn i::after{top:8px} .nav-btn[aria-expanded=true] i::before{top:5px;transform:rotate(45deg)} .nav-btn[aria-expanded=true] i::after{top:5px;transform:rotate(-45deg)}
+.nav :is(a,button):focus-visible,.ask-cta a:focus-visible{outline:2px solid var(--kin);outline-offset:3px}
+@media (max-width:1300px){.nav .brand{margin-right:auto} .nav-btn{display:inline-flex} .nav .wrap{gap:12px} .nav .lang a,.nav .lang span{padding-block:7px} .nav .wrap>ul{display:none;position:absolute;left:0;right:0;top:100%;padding:12px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px));background:var(--washi);border-bottom:3px solid var(--shu);box-shadow:0 18px 30px rgba(0,0,0,.45);grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px;max-height:calc(100vh - 70px);overflow-y:auto} .nav.open .wrap>ul{display:grid} .nav .wrap>ul a.l{display:flex;align-items:center;min-height:48px;font-size:1rem;color:var(--sumi);white-space:normal;border-bottom:1px solid var(--line)}}
 .brand{font-family:var(--f-kanji);font-weight:800;font-size:1.15rem;white-space:nowrap;color:var(--shu-deep);text-decoration:none}
 .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
 .nav a.l{color:var(--sumi-soft);text-decoration:none;font-size:.88rem;white-space:nowrap}
@@ -240,7 +243,7 @@ td .co{display:block} td .co + .co{margin-top:8px}
 .sg li:first-child{border-top:0}
 .sg li b{color:#A89A85;font-weight:600;font-variant-numeric:tabular-nums}
 .hall-grid li a.fb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1;color:inherit;text-decoration:none}.hall-grid li a.fb::after{content:"";position:absolute;inset:0}.hall-grid li a.fb:focus-visible{outline:none}.hall-grid li a.fb:focus-visible::after{outline:3px solid var(--kin);outline-offset:2px}.hall-grid li.has-fb{cursor:pointer;transition:border-color .2s,background-color .2s}.hall-grid li.has-fb:hover{border-color:var(--kin);background-color:rgba(247,241,230,.06)}.hall-grid li.has-fb:hover .nm{text-decoration:underline;text-underline-offset:3px}
-/* end VN team grid */ .nav li.lang{position:sticky;right:0;margin-right:0;background:var(--washi);box-shadow:-14px 0 12px -4px var(--washi),20px 0 0 0 var(--washi);display:flex;align-items:center;border:1px solid var(--shu);border-radius:999px;padding:2px;margin-left:4px;flex:none} .nav li.lang>*{display:block;padding:3px 11px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-decoration:none;color:inherit} .nav li.lang>[aria-current]{background:var(--shu);color:#fff} .nav li.lang>a{opacity:.8} .nav li.lang>a:hover{opacity:1;color:var(--shu)} /* Japan map */ .mapsec{background:var(--washi)} .mp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+/* end VN team grid */ .nav .lang{display:flex;align-items:center;border:1px solid var(--shu);border-radius:999px;padding:2px;margin-left:4px;flex:none} .nav .lang>*{display:block;padding:3px 11px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-decoration:none;color:inherit} .nav .lang>[aria-current]{background:var(--shu);color:#fff} .nav .lang>a{opacity:.8} .nav .lang>a:hover{opacity:1;color:var(--shu)} /* Japan map */ .mapsec{background:var(--washi)} .mp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
  .mp-map{margin:0;position:sticky;top:72px} .mp-map svg{display:block;width:100%;height:auto;max-height:calc(100vh - 120px)}
  .mp-map path{fill:var(--washi-2);stroke:var(--line);stroke-width:.6;transition:fill .2s,opacity .2s}
  .mp-map path.on{fill:var(--shu);fill-opacity:var(--o);stroke:var(--washi);cursor:pointer}
@@ -344,7 +347,7 @@ details.fest summary{cursor:pointer;font-weight:600;color:var(--shu-deep)}
 .closing p{margin-top:14px;max-width:56ch}
 .ask{background:#1A1A1A;color:#F3EADB;padding:24px;display:grid;gap:10px}
 .ask h3{color:var(--kin);font-size:1.15rem}
-.ask ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.93rem}
+.ask-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px} .ask-cta .btn{margin-top:0;justify-content:center;min-height:48px;background:var(--kin);border-color:var(--kin);color:#1A1A1A} .ask-cta .btn:hover{background:#FFF7EC;border-color:#FFF7EC} .ask-cta .btn.alt{background:none;border-color:#6B5F50;color:#F3EADB} .ask-cta .btn.alt:hover{border-color:var(--kin);color:var(--kin)} @media (max-width:520px){.ask-cta .btn{width:100%}} .ask ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.93rem}
 @media (max-width:760px){.closing .wrap{grid-template-columns:1fr}}
 
 footer{padding-block:40px;font-size:.85rem;color:var(--sumi-soft)}
@@ -459,7 +462,7 @@ section[id]{scroll-margin-top:60px}
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="wrap">
     <a class="brand" href="#top">二十年華</a>
-    <ul>
+    <ul id="nav-list">
       <li><a class="l" href="#yosakoi">Yosakoi là gì</a></li>
       <li><a class="l" href="#chuong-1">2007–2010</a></li>
       <li><a class="l" href="#chuong-2">2011–2014</a></li>
@@ -471,10 +474,12 @@ section[id]{scroll-margin-top:60px}
       <li><a class="l" href="#tri-an">Tri ân</a></li>
       <li><a class="l" href="#luu-dau">Sáng tạo</a></li>
       <li><a class="l" href="#bang-vang">Bảng vàng</a></li>
-      <li class="lang" role="group" aria-label="Ngôn ngữ / 言語"><span aria-current="true" lang="vi">VN</span><a href="ja.html" lang="ja" hreflang="ja">JP</a></li>
     </ul>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / 言語"><span aria-current="true" lang="vi">VN</span><a href="ja.html" lang="ja" hreflang="ja">JP</a></div>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-list"><i aria-hidden="true"></i><span>Mục lục</span></button>
   </div>
 </nav>
+<script>(function(){var n=document.querySelector('.nav'),b=n.querySelector('.nav-btn');function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){set(!n.classList.contains('open'))});n.querySelector('ul').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;set(false);var t=document.getElementById(a.hash.slice(1));if(!t||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(location.hash!==a.hash)try{history.pushState(null,'',a.hash)}catch(x){}var on=true,k=0,ev=['wheel','touchstart','keydown','mousedown'];function stop(){on=false;ev.forEach(function(v){removeEventListener(v,stop)})}ev.forEach(function(v){addEventListener(v,stop,{passive:true})});(function go(){if(!on)return;t.scrollIntoView({behavior:'instant',block:'start'});if(++k<12)setTimeout(go,150);else stop()})()});document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})})();</script>
 
 <div class="chap-counter" aria-hidden="true"><b>01</b><i>/ 04</i><span>khai sinh</span></div>
 <header class="hero" id="top">
@@ -1096,6 +1101,7 @@ section[id]{scroll-margin-top:60px}
       <p style="margin:0">Phần lớn tư liệu giai đoạn đầu đã thất lạc. Nếu bạn còn giữ:</p>
       <ul><li>ảnh, video các lễ hội từ 2007</li><li>poster, vé, giấy mời</li><li>bài báo hoặc ghi chép của đội</li></ul>
       <p style="margin:0">hãy gửi về The Yosakoi Nation để bổ sung vào trang này.</p>
+      <div class="ask-cta"><a class="btn" href="https://m.me/theyosakoination" target="_blank" rel="noopener">Gửi tư liệu qua Messenger</a><a class="btn alt" href="https://www.facebook.com/theyosakoination" target="_blank" rel="noopener">Xem fanpage</a></div>
     </div>
   </div>
 </section>
